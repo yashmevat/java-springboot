@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+    <bean id="emailService" class="org.example.notify.EmailService">
+    </bean>
+
+    <!-- bean definitions here -->
+    <bean id="smsService" class="org.example.notify.SMSService">
+    </bean>
+
+
+<!--    <bean id="userServiceSms" class="org.example.notify.UserService">-->
+<!--        <constructor-arg ref="smsService"/>-->
+<!--    </bean>-->
+
+<!--    <bean id="userServiceEmail" class="org.example.notify.UserService">-->
+<!--        <constructor-arg ref="emailService"/>-->
+<!--    </bean>-->
+
+    <bean id="userServiceSms" class="org.example.notify.UserService">
+        <property name="notificationService" ref="smsService"/>
+    </bean>
+
+    <bean id="userServiceEmail" class="org.example.notify.UserService">
+        <property name="notificationService" ref="emailService"/>
+    </bean>
+
+</beans>
