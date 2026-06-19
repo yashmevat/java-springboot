@@ -1,0 +1,24 @@
+package org.example.repository;
+
+import org.example.db.DatabaseConnection;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public class UserRepository {
+  @Autowired
+    private DatabaseConnection db;
+
+//  public UserRepository(DatabaseConnection db){
+//      this.db=db;
+//  }
+
+  public List<String> findAll(){
+      return db.getUsers();
+  }
+  public void save(String user){
+      db.addUser(user);
+  }
+}
